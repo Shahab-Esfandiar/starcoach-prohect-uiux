@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+coverage/
+.env*.local
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# Local bootcamp & agent artifacts (excluded from remote repo)
+specs/
+deliverables/
+.agents/
+Ptoject.md
+Project.m4a
+GLOSSARY.md
+AGENTS.md

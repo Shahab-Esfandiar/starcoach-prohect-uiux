@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #faf7f2;
+  --color-surface: #ffffff;
+  --color-stone: #f2ece3;
+  --color-border: #e8dfd3;
+  --color-border-strong: #cfc1ae;
+  --color-primary: #b84a27;
+  --color-primary-hover: #9a3b1d;
+  --color-primary-tint: #fdf1ec;
+  --color-secondary: #3f6254;
+  --color-secondary-tint: #eef4f1;
+  --color-ink: #1f1c18;
+  --color-ink-body: #3d3730;
+  --color-ink-muted: #6e655c;
+  --color-danger: #b91c1c;
+  --color-star: #c97a16;
+  --font-sans: var(--font-arad), Tahoma, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink-body);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: rgba(184, 74, 39, 0.14);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Compositor-friendly motion utilities */
+@keyframes kb-fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kb-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes kb-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes kb-drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes kb-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-rise {
+  animation: kb-fade-rise 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-backdrop-in {
+  animation: kb-backdrop-in 180ms ease-out both;
+}
+
+.animate-dialog-in {
+  animation: kb-dialog-in 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-drawer-in {
+  animation: kb-drawer-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-toast-in {
+  animation: kb-toast-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth CSS Grid Accordion for collapsible filters & contact reveal */
+.kb-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease,
+    visibility 260ms ease;
+}
+
+.kb-accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.kb-accordion > .kb-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Skip offscreen card layout/paint work */
+.kb-card-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-rise,
+  .animate-backdrop-in,
+  .animate-dialog-in,
+  .animate-drawer-in,
+  .animate-toast-in {
+    animation: none !important;
+  }
+  .kb-accordion {
+    transition: none !important;
+  }
+}
