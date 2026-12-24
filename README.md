@@ -1,4 +1,4 @@
-# KhoonehBazar (`خونه‌بازار`)
+# KhoonehBazar
 
 A Persian RTL (`dir="rtl"`) classifieds marketplace built with Next.js App Router for homemade foods and handmade crafts. Browse, search, filter, view seller contact details directly, leave rated comments, manage listings, and build a lightweight order request without a backend or payment gateway.
 
